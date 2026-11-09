@@ -1,4 +1,4 @@
-# Java Programming Mastery
+# Advanced Java Programming
 
 *A comprehensive roadmap for mastering Java from first principles to production-grade backend engineering.*
 
@@ -125,7 +125,7 @@ The foundation of Java objects.
 
 ---
 
-#3 Part 6 — Functional Programming & Modern Java
+## Part 6 — Functional Programming & Modern Java
 
 Writing expressive Java.
 
