@@ -1,0 +1,7 @@
+Evolution of Java Programming
+
+Java was introduced by Sun Microsystems in 1995 with the goal of creating a portable, secure, and object-oriented programming language. Its "write once, run anywhere" approach allowed applications to run on different platforms through the Java Virtual Machine (JVM).
+
+Over time, Java evolved from applets and desktop applications to become a major technology for enterprise software, web services, Android applications, and cloud-based systems. Major improvements included generics, annotations, lambda expressions, streams, modules, and local variable type inference.
+
+Modern Java continues to focus on performance, developer productivity, security, and scalable application design. Features such as records, pattern matching, virtual threads, and a regular release cycle help Java remain useful for both traditional enterprise systems and modern distributed applications.
