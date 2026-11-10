@@ -11,5 +11,16 @@ public class ImmutableClassDemo {
         System.out.println("Payment Amount: " + paymentDTO.amount());
         System.out.println("Payment Method: " + paymentDTO.paymentMethod());
         System.out.println("Is Payment Completed: " + paymentDTO.isCompleted());
+
+        // Record Class methods
+        Class recordClass = paymentDTO.getClass();
+        System.out.println("Record Class Name: " + recordClass.getName());
+
+        // We can use RecordClassComponents to get the components of the record class.
+        var recordComponents = recordClass.getRecordComponents();
+        System.out.println("Record Class Components: ");
+        for (var component : recordComponents) {
+            System.out.println("Component Name: " + component.getName());
+        }
     }
 }
