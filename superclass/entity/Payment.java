@@ -7,21 +7,28 @@ public class Payment implements Cloneable {
     int amount;
     String paymentMethod;
     boolean transactionStatus;
+    BillDetails billDetails;
 
     public Payment(){
         this.amount = 0;
         this.paymentMethod = "N/A";
         this.transactionStatus = false;
+        this.billDetails = new BillDetails();
     }
 
     public Payment(int amount, String paymentMethod, boolean transactionStatus) {
         this.amount = amount;
         this.paymentMethod = paymentMethod;
         this.transactionStatus = transactionStatus;
+        this.billDetails = new BillDetails();
     }
     
     public String getPaymentMethod() {
         return paymentMethod;
+    }
+
+    public BillDetails getBillDetails() {
+        return billDetails;
     }
 
     public void setPaymentMethod(String paymentMethod) {
@@ -30,7 +37,8 @@ public class Payment implements Cloneable {
 
     @Override 
     public int hashCode() {
-        return Objects.hash(this.amount, this.paymentMethod, this.transactionStatus);
+        return Objects.hash(this.amount, this.paymentMethod, this.transactionStatus,
+            this.billDetails);
     }
 
     @Override 
@@ -41,7 +49,8 @@ public class Payment implements Cloneable {
         Payment payment = (Payment) obj;
         return this.amount == payment.amount &&
                Objects.equals(this.paymentMethod, payment.paymentMethod) &&
-               this.transactionStatus == payment.transactionStatus;
+               this.transactionStatus == payment.transactionStatus
+               && Objects.equals(this.billDetails, payment.billDetails);
 
     }
 
@@ -53,9 +62,13 @@ public class Payment implements Cloneable {
                 ", transactionStatus=" + transactionStatus +
                 '}';
     }
-
+    
     @Override 
     public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+        Payment clonedPayment = (Payment) super.clone();
+        
+        // Deep Cloning: Creates a new object and also clones the objects referenced by the original object.
+        clonedPayment.billDetails = (BillDetails) this.billDetails.clone();
+        return clonedPayment;
     }
 }
